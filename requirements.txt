@@ -1,0 +1,23 @@
+# Training / inference stack for DebiasFirst (arXiv:2604.03642).
+# One environment serves both vllm inference and deepspeed/bitsandbytes/flash-attn training.
+# Versions in brackets are what the reproduction runs used (python 3.9, CUDA 12.1, A6000).
+torch>=2.1                  # [2.4.0+cu121]
+transformers>=4.38
+accelerate>=0.27            # [0.33.0]
+deepspeed>=0.13             # [0.15.1]
+bitsandbytes>=0.42          # [0.43.3]  8-bit AdamW
+vllm>=0.4                   # [0.6.1]   inference only
+beir==2.0.0
+ir_datasets
+ir_measures
+permsc
+datasets
+faiss-cpu
+numpy
+tqdm
+
+# flash-attn [2.6.3] — required for training, installed separately: PyPI has only an sdist
+# (~1 h build). Take the wheel matching your torch/CUDA/python from
+# https://github.com/Dao-AILab/flash-attention/releases, e.g. torch 2.4 + cu12 + py3.9:
+#
+#   pip install https://github.com/Dao-AILab/flash-attention/releases/download/v2.6.3/flash_attn-2.6.3+cu123torch2.4cxx11abiFALSE-cp39-cp39-linux_x86_64.whl

@@ -1,0 +1,59 @@
+# ---- Large artifacts (kept out of git; the READMEs describe what belongs there) ----
+data/**
+!data/README.md
+checkpoints/**
+!checkpoints/README.md
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# ---- Local-only: not part of the paper release ----
+# (NOTE: .gitignore has no trailing comments — a "#" only starts a comment at the
+#  start of a line, so each pattern must stand alone.)
+# DAS-6-specific slurm wrappers (partition / constraint / conda paths)
+bash/slurm/
+# exploratory notebooks, still full of the old cluster's paths
+llm-reranker/analysis/
+# third-party retrieval framework; no script here imports it
+tevatron/
+# internal paper Table/Figure -> script mapping
+EXPERIMENTS.md
+# internal release manifest (local paths, HF upload commands)
+ARTIFACTS.md
+# internal curation log (deviations from the working copy)
+CURATION_NOTES.md
+# our own reproduction runs, not the paper's numbers
+REPRODUCTION_RESULTS.md
+
+# ---- Logs / experiment outputs ----
+logs/
+log/
+log[0-9]/
+top20_log/
+*.log
+wandb/
+outputs/
+
+# ---- Archives / big binaries ----
+*.zip
+*.tar
+*.tar.gz
+*.gz
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---- Notebook / OS / editor cruft ----
+.ipynb_checkpoints/
+__MACOSX/
+.DS_Store
+.idea/
+.vscode/
