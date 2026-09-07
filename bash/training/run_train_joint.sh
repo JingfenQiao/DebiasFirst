@@ -1,7 +1,8 @@
 #!/bin/bash
 # Trains the released DebiasFirst model (IPS positional calibration + language-modeling
 # objective + position-aware augmented data). Produces
-# checkpoints/joint_ips_weighted_double_unbiased_shuffle3_without_original_ips_pi_multi_pj_ri_plus_rj/step_900
+# checkpoints/debiasfirst/step_<N>  (the released model is step 900; the download in
+# checkpoints/README.md places it flat at checkpoints/debiasfirst/)
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 REPO_DIR="${ROOT_DIR}/llm-reranker"
 DATA_DIR="${ROOT_DIR}/data"
@@ -9,7 +10,7 @@ CKPT_DIR="${ROOT_DIR}/checkpoints"
 LOG_DIR="${ROOT_DIR}/logs"
 mkdir -p "${LOG_DIR}"
 
-output_name="joint_ips_weighted_double_unbiased_shuffle3_without_original_ips_pi_multi_pj_ri_plus_rj"
+output_name="debiasfirst"
 
 BASE_MODEL="${BASE_MODEL:-HuggingFaceH4/zephyr-7b-beta}"  # HF repo id or local dir
 OUTPUT_DIR="${CKPT_DIR}/${output_name}"
