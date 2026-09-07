@@ -34,6 +34,7 @@ top20_log/
 *.log
 wandb/
 outputs/
+data/
 
 # ---- Archives / big binaries ----
 *.zip
